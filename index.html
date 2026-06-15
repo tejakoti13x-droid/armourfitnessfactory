@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Transform Your Body at Armour Fitness Factory. Claim your free spin worth up to ₹25,000+ | 500+ Members | 4.9★ Rating | Open 5AM-10PM">
+    <meta name="theme-color" content="#FF5A1F">
+
+    <title>Armour Fitness Factory | Transform Your Body | Free Spin Worth ₹25,000+</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF5A1F;
+            --dark: #0F172A;
+            --gold: #FFB800;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --gray: #64748B;
+            --light-gray: #E2E8F0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 0.6s ease-out 2.4s forwards;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 90, 31, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover { transform: translateY(-2px); }
+
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg) 0%, rgba(255, 90, 31, 0.05) 100%);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 64px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dark);
+        }
+
+        .hero-highlight { color: var(--primary); }
+
+        .hero .subheading {
+            font-size: clamp(16px, 4vw, 20px);
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            color: var(--white);
+            padding: 16px 40px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 90, 31, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover { transform: translateY(-4px); }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 30px;
+            border: 2px solid var(--primary);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover { background: rgba(255, 90, 31, 0.05); }
+
+        .scroll-indicator { margin-top: 60px; animation: bounce 2s infinite; }
+
+        .scroll-mouse {
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+
+        .scroll-mouse::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 2px;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDot 1.5s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+        }
+
+        .offers { padding: 100px 0; background: var(--white); }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 70px;
+            color: var(--dark);
+        }
+
+        .section-title .highlight { color: var(--primary); }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--white), rgba(255, 90, 31, 0.02));
+            border: 1px solid var(--light-gray);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .offer-emoji { font-size: 48px; margin-bottom: 15px; }
+
+        .offer-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .offer-save {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(255, 90, 31, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .why-choose { padding: 100px 0; background: linear-gradient(135deg, rgba(255, 90, 31, 0.05) 0%, var(--white) 100%); }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 90, 31, 0.15);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .social-proof {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, rgba(15, 23, 42, 0.8) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .social-proof .section-title { color: var(--white); }
+
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .counter-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .counter-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .counter-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .lead-form-section { padding: 100px 0; background: var(--white); }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--white), rgba(255, 90, 31, 0.02));
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .form-group { margin-bottom: 25px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        .form-error {
+            color: #EF4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input, .form-group.error select { border-color: #EF4444; }
+        .form-group.error .form-error { display: block; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(255, 90, 31, 0.3);
+        }
+
+        .submit-btn:hover:not(:disabled) { transform: translateY(-3px); }
+
+        .submit-btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .testimonials { padding: 100px 0; background: var(--white); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, var(--white), rgba(255, 90, 31, 0.02));
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover { transform: translateY(-8px); }
+
+        .testimonial-stars { color: var(--gold); margin-bottom: 15px; }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author { font-weight: 700; color: var(--dark); }
+
+        .faq { padding: 100px 0; background: linear-gradient(135deg, rgba(255, 90, 31, 0.05) 0%, var(--white) 100%); }
+
+        .faq-container { max-width: 700px; margin: 0 auto; }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--white), rgba(255, 90, 31, 0.02));
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-toggle { color: var(--primary); transition: transform 0.3s ease; }
+
+        .faq-item.active .faq-toggle { transform: rotate(180deg); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer { max-height: 200px; }
+
+        .faq-answer-content {
+            padding: 20px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .notice-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            z-index: 2100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .notice-modal.active { display: flex; }
+
+        .notice-content {
+            background: var(--white);
+            padding: 30px 28px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .notice-content h3 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .notice-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        .notice-close-btn {
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            color: var(--white);
+            border: none;
+            padding: 14px 34px;
+            border-radius: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .notice-close-btn:hover { transform: translateY(-2px); }
+
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 18px;
+        }
+
+        .social-links a:hover { background: var(--primary); }
+
+        .sticky-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #20BA58);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 500;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 28px;
+        }
+
+        .sticky-whatsapp:hover { transform: scale(1.1); }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            color: var(--white);
+            border: none;
+            padding: 14px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 500;
+            box-shadow: 0 8px 20px rgba(255, 90, 31, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: none;
+        }
+
+        .sticky-cta.show { display: block; }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), #FF7A3F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 500;
+            box-shadow: 0 8px 20px rgba(255, 90, 31, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        .back-to-top::before {
+            content: '↑';
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .header-stats { display: none; }
+            .hero { padding: 50px 0; }
+            .hero h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .form-container { padding: 30px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            pointer-events: none;
+            z-index: 1999;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen"><div class="loader"></div></div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">ARMOUR FITNESS FACTORY</a>
+                <div class="header-stats">
+                    <div>⏰ 5AM - 10PM</div>
+                    <div>👥 500+ Members</div>
+                    <div>⭐ 4.9 Rating</div>
+                </div>
+                <button class="cta-button" onclick="scrollToForm()">Claim Free Spin</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Transform Your Body<br><span class="hero-highlight">Elevate Your Life</span></h1>
+            <p class="subheading">Join Armour Fitness Factory and unlock guaranteed Spin & Win rewards worth up to ₹25,000+</p>
+            <div class="hero-stats">
+                <div><div class="hero-stat-value">5AM-10PM</div><div class="hero-stat-label">Hours</div></div>
+                <div><div class="hero-stat-value counter" data-target="500">0</div><div class="hero-stat-label">Members</div></div>
+                <div><div class="hero-stat-value">4.9★</div><div class="hero-stat-label">Rating</div></div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToForm()">Claim Free Spin</button>
+                <button class="btn-secondary" onclick="scrollToForm()">Book Free Trial</button>
+            </div>
+            <div class="scroll-indicator"><div class="scroll-mouse"></div><p style="margin: 0; font-size: 12px; color: var(--gray);">Scroll to explore</p></div>
+        </div>
+    </section>
+
+    <section class="offers">
+        <div class="container">
+            <h2 class="section-title">Every Spin Is A <span class="highlight">Win</span></h2>
+            <div class="offers-grid">
+                <div class="offer-card"><div class="offer-emoji">🏆</div><div class="offer-title">Free Yearly Membership</div><div class="offer-save">Save ₹14,999</div></div>
+                <div class="offer-card"><div class="offer-emoji">💎</div><div class="offer-title">Yearly @ ₹7,499</div><div class="offer-save">Save ₹7,500</div></div>
+                <div class="offer-card"><div class="offer-emoji">🔥</div><div class="offer-title">60% Off Monthly</div><div class="offer-save">Save ₹1,500+</div></div>
+                <div class="offer-card"><div class="offer-emoji">🏋️</div><div class="offer-title">Yearly + 6mo PT Free</div><div class="offer-save">Worth ₹25,000+</div></div>
+                <div class="offer-card"><div class="offer-emoji">⭐</div><div class="offer-title">3mo + 3mo Free</div><div class="offer-save">Pay ₹5,499</div></div>
+                <div class="offer-card"><div class="offer-emoji">🎁</div><div class="offer-title">Free 1 Month</div><div class="offer-save">Save ₹2,499</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span class="highlight">Armour Fitness Factory</span></h2>
+            <div class="benefits-grid">
+                <div class="benefit-card"><div class="benefit-icon">🏋️</div><div class="benefit-title">Premium Equipment</div></div>
+                <div class="benefit-card"><div class="benefit-icon">👨‍🏫</div><div class="benefit-title">Certified Trainers</div></div>
+                <div class="benefit-card"><div class="benefit-icon">⚖️</div><div class="benefit-title">Weight Loss Programs</div></div>
+                <div class="benefit-card"><div class="benefit-icon">💪</div><div class="benefit-title">Muscle Gain Programs</div></div>
+                <div class="benefit-card"><div class="benefit-icon">🎯</div><div class="benefit-title">Strength Training</div></div>
+                <div class="benefit-card"><div class="benefit-icon">✨</div><div class="benefit-title">Body Transformation</div></div>
+                <div class="benefit-card"><div class="benefit-icon">🎓</div><div class="benefit-title">Personal Training</div></div>
+                <div class="benefit-card"><div class="benefit-icon">🥗</div><div class="benefit-title">Nutrition Guidance</div></div>
+                <div class="benefit-card"><div class="benefit-icon">🔒</div><div class="benefit-title">Locker Facility</div></div>
+                <div class="benefit-card"><div class="benefit-icon">👥</div><div class="benefit-title">Community Support</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="section-title">Why Members Love <span class="highlight">Armour Fitness Factory</span></h2>
+            <div class="counters">
+                <div class="counter-box"><div class="counter-number" data-target="500">500+</div><div class="counter-label">Members</div></div>
+                <div class="counter-box"><div class="counter-number">4.9</div><div class="counter-label">Rating</div></div>
+                <div class="counter-box"><div class="counter-number">17</div><div class="counter-label">Hours Daily</div></div>
+                <div class="counter-box"><div class="counter-number">100%</div><div class="counter-label">Guarantee</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-form-section" id="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Claim Your Free Spin</h2>
+                <p class="form-subtitle">Fill the form and unlock rewards worth ₹25,000+</p>
+                <form id="leadForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group"><label>Full Name *</label><input type="text" name="fullName" placeholder="Your name" required><div class="form-error">Min 3 characters</div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Mobile *</label><input type="text" name="mobile" placeholder="9876543210" required autocomplete="tel" inputmode="numeric" maxlength="10" pattern="^[6-9]\d{9}$" title="Enter 10-digit mobile number"><div class="form-error">10 digits only</div></div>
+                        <div class="form-group"><label>Age *</label><input type="number" name="age" placeholder="14-70" min="14" max="70" required><div class="form-error">14-70 years</div></div>
+                    </div>
+                    <div class="form-group"><label>Gender</label><select name="gender"><option>Select (Optional)</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+                    <div class="form-group"><label>Fitness Goal *</label><select name="fitnessGoal" required><option>Select goal</option><option>Weight Loss</option><option>Fat Loss</option><option>Muscle Gain</option><option>Strength Training</option><option>Body Transformation</option><option>General Fitness</option></select><div class="form-error">Select goal</div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Current Weight (kg)</label><input type="number" name="currentWeight" min="20" max="200"></div>
+                        <div class="form-group"><label>Target Weight (kg)</label><input type="number" name="targetWeight" min="20" max="200"></div>
+                    </div>
+                    <div class="form-group"><label>Experience</label><select name="experience"><option>Select</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+                    <div class="form-group"><label>When to Start?</label><select name="startDate"><option>Today</option><option>Within 7 Days</option><option>Within 30 Days</option><option>Just Exploring</option></select></div>
+                    <div class="form-group"><label>Contact Method</label><select name="contactMethod"><option>WhatsApp</option><option>Phone Call</option><option>Both</option></select></div>
+                    <div class="form-group"><div class="checkbox-group"><input type="checkbox" id="consent" name="consent" required><label>I agree to receive updates and be contacted</label></div><div class="form-error">Required</div></div>
+                    <button type="submit" class="submit-btn">Claim My Free Spin</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="notice-modal" id="noticeModal">
+        <div class="notice-content">
+            <h3>Try Again Later</h3>
+            <p id="noticeMessage">This mobile number already claimed the free spin today. Please try again after 24 hours.</p>
+            <button class="notice-close-btn" onclick="closeNotice()">Close</button>
+        </div>
+    </div>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Members <span class="highlight">Say</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Lost 15kg in 3 months! Best gym ever!"</p><div class="testimonial-author">Rajesh Kumar</div><div class="testimonial-role">Member 2023</div></div>
+                <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Top equipment and motivating atmosphere!"</p><div class="testimonial-author">Mounika</div><div class="testimonial-role">Member 2023</div></div>
+                <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Transformed in 90 days. Worth every rupee!"</p><div class="testimonial-author">Karthik</div><div class="testimonial-role">Member 2022</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked <span class="highlight">Questions</span></h2>
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span>What are your timings?</span><div class="faq-toggle">▼</div></div><div class="faq-answer"><div class="faq-answer-content">5AM-10PM Mon-Sat and 6AM-12PM Sun</div></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span>Do you provide personal training?</span><div class="faq-toggle">▼</div></div><div class="faq-answer"><div class="faq-answer-content">Yes! Certified trainers with plans</div></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span>Can beginners join?</span><div class="faq-toggle">▼</div></div><div class="faq-answer"><div class="faq-answer-content">Absolutely! All fitness levels welcome</div></div></div>
+                <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question"><span>How long is the free trial?</span><div class="faq-toggle">▼</div></div><div class="faq-answer"><div class="faq-answer-content">The free trial is for 1 day and terms & conditions apply.</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3>Get In Touch</h3><p>📞 +91-9347009385</p><p>💬 WhatsApp available</p></div>
+                <div class="footer-section"><h3>Quick Links</h3><p><a href="#hero" style="color:rgba(255,255,255,0.7);text-decoration:none;">Home</a> | <a href="#form-section" style="color:rgba(255,255,255,0.7);text-decoration:none;">Get Started</a></p></div>
+                <div class="footer-section"><h3>Follow Us</h3><div class="social-links"><a href="https://instagram.com/armourfitness_factory" target="_blank">📷</a><a href="https://facebook.com/armourfitnessfactory" target="_blank">f</a><a href="https://wa.me/919347009385" target="_blank">💬</a></div></div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:30px;text-align:center;font-size:12px;color:rgba(255,255,255,0.6);">© 2024 Armour Fitness Factory</div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919347009385" target="_blank" class="sticky-whatsapp">💬</a>
+    <button class="sticky-cta" id="stickyCta" onclick="scrollToForm()">Claim Free Spin</button>
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()"></div>
+
+    <script>
+        function scrollToForm(){document.getElementById('form-section').scrollIntoView({behavior:'smooth'});}
+        function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+        function toggleFaq(e){e.classList.toggle('active');}
+
+        const form=document.getElementById('leadForm'),submitBtn=document.querySelector('.submit-btn');
+        const validationRules={
+            fullName:{validate:(v)=>v.trim().length>=3,error:'Min 3 chars'},
+            mobile:{validate:(v)=>isValidIndianMobile(v),error:'10-digit Indian number'},
+            age:{validate:(v)=>v>=14&&v<=70,error:'14-70'},
+            fitnessGoal:{validate:(v)=>v!=='',error:'Select goal'},
+            consent:{validate:()=>document.getElementById('consent').checked,error:'Required'}
+        };
+
+        function normalizeIndianMobile(value){
+            if(!value) return '';
+            const digits=value.replace(/\D/g,'');
+            if(digits.length===12 && digits.startsWith('91')) return digits.slice(2);
+            if(digits.length===10) return digits;
+            return '';
+        }
+
+        function isValidIndianMobile(value){
+            const normalized=normalizeIndianMobile(value);
+            return /^[6-9]\d{9}$/.test(normalized);
+        }
+
+        const googleScriptUrl = 'https://script.google.com/macros/s/AKfycbzmWQIeWbU6UEDh5uajOCzMBIwn185wZ2GHeuZ1VIVwxDGBbpP1qyEvqs6tz0M9lOxq/exec';
+        const cooldownKey='armourSpinCooldown';
+
+        let formSubmitted=false;
+        function validateForm(){let valid=true;const data=new FormData(form);for(const [field,rule] of Object.entries(validationRules)){const el=form.querySelector(`[name="${field}"]`);const grp=el.closest('.form-group');let value=data.get(field);if(field==='age')value=parseInt(value,10);if(!rule.validate(value)){grp.classList.add('error');valid=false;}else grp.classList.remove('error');}return valid;}
+        function getCooldownData(){try{return JSON.parse(localStorage.getItem(cooldownKey)||'{}')}catch{return {};}}
+        function saveCooldown(mobile){const data=getCooldownData();data[mobile]=Date.now();localStorage.setItem(cooldownKey,JSON.stringify(data));}
+
+        function createHiddenGoogleForm(){
+            let iframe=document.querySelector('iframe[name="gsHiddenFrame"]');
+            if(!iframe){
+                iframe=document.createElement('iframe');
+                iframe.name='gsHiddenFrame';
+                iframe.style.display='none';
+                document.body.appendChild(iframe);
+            }
+            return iframe;
+        }
+
+        function sendToGoogleScript(payload){
+            if(!googleScriptUrl || googleScriptUrl.includes('YOUR_SCRIPT_ID')) return Promise.resolve();
+            localStorage.setItem('armourLastWinPayload', JSON.stringify(payload));
+            localStorage.setItem('armourLastWinStatus', 'submitted');
+            createHiddenGoogleForm();
+            const form=document.createElement('form');
+            form.method='POST';
+            form.action=googleScriptUrl;
+            form.target='gsHiddenFrame';
+            Object.entries(payload).forEach(([key,value])=>{
+                const input=document.createElement('input');
+                input.type='hidden';
+                input.name=key;
+                input.value=value;
+                form.appendChild(input);
+            });
+            document.body.appendChild(form);
+            form.submit();
+            setTimeout(()=>form.remove(),1000);
+            return Promise.resolve();
+        }
+
+        function submitLeadToGoogle(leadData){
+            return sendToGoogleScript(leadData);
+        }
+
+        function getCooldownRemaining(mobile){const data=getCooldownData();const last=data[mobile];if(!last)return 0;const remaining=24*60*60*1000 - (Date.now()-last);return remaining>0?remaining:0;}
+        function formatTimeRemaining(ms){const totalMinutes=Math.ceil(ms/60000);const hours=Math.floor(totalMinutes/60);const minutes=totalMinutes%60;return hours>0?`${hours}h ${minutes}m`:`${minutes}m`;}
+        function showNotice(message, remaining=0){const modal=document.getElementById('noticeModal');const notice=document.getElementById('noticeMessage');if(remaining>0){notice.textContent=`${message} Try again after ${formatTimeRemaining(remaining)}.`;}else{notice.textContent=message;}modal.classList.add('active');}
+        function closeNotice(){document.getElementById('noticeModal').classList.remove('active');}
+        function setSpinAccess(mobile){
+            const access = {
+                allowed: true,
+                mobile: mobile || null,
+                expires: Date.now() + 10 * 60 * 1000
+            };
+            localStorage.setItem('armourSpinAccess', JSON.stringify(access));
+            localStorage.setItem('armourSpinCompleted', 'false');
+        }
+        function handleFormSubmit(e){
+            e.preventDefault();
+            if(formSubmitted||!validateForm())return;
+            const rawMobile=form.querySelector('[name="mobile"]').value.trim();
+            const mobile=normalizeIndianMobile(rawMobile);
+            if(!mobile){showNotice('Please enter a valid 10-digit Indian mobile number.');return;}
+            const remaining=getCooldownRemaining(mobile);
+            if(remaining>0){showNotice('This mobile number already claimed the free spin today.',remaining);return;}
+            formSubmitted=true;
+            submitBtn.disabled=true;
+            submitBtn.classList.add('loading');
+            setTimeout(()=>{
+                submitBtn.classList.remove('loading');
+                saveCooldown(mobile);
+                const normalizedMobile = mobile.replace(/\D/g, '');
+                const leadData = {
+                    type: 'lead',
+                    fullName: form.querySelector('[name="fullName"]').value.trim(),
+                    mobile: normalizedMobile,
+                    age: form.querySelector('[name="age"]').value,
+                    gender: form.querySelector('[name="gender"]').value,
+                    fitnessGoal: form.querySelector('[name="fitnessGoal"]').value,
+                    currentWeight: form.querySelector('[name="currentWeight"]').value,
+                    targetWeight: form.querySelector('[name="targetWeight"]').value,
+                    experience: form.querySelector('[name="experience"]').value,
+                    startDate: form.querySelector('[name="startDate"]').value,
+                    contactMethod: form.querySelector('[name="contactMethod"]').value
+                };
+                localStorage.setItem('armourSpinLead', JSON.stringify(leadData));
+                submitLeadToGoogle(leadData).finally(()=>{
+                    setSpinAccess(mobile);
+                    if(typeof fbq!=='undefined')fbq('track','Lead');
+                    if(typeof gtag!=='undefined')gtag('event','generate_lead');
+                    window.location.href='spin-wheel.html';
+                });
+            },2000);
+        }
+
+        form.querySelectorAll('input,select').forEach(f=>{f.addEventListener('blur',()=>{if(validationRules[f.name]){const g=f.closest('.form-group');validationRules[f.name].validate(f.value)?g.classList.remove('error'):g.classList.add('error');}});});
+
+        function animateCounter(el){const target=parseInt(el.getAttribute('data-target'));let current=0;const inc=target/30;function update(){current+=inc;current<target?(el.textContent=Math.floor(current),requestAnimationFrame(update)):(el.textContent=target);}update();}
+        const counterObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);counterObs.unobserve(e.target);}});});
+        document.querySelectorAll('.counter').forEach(c=>counterObs.observe(c));
+
+        window.addEventListener('scroll',()=>{const stickyCta=document.getElementById('stickyCta');const backToTop=document.getElementById('backToTop');const formSection=document.getElementById('form-section');if(formSection&&window.scrollY>formSection.offsetTop-300){stickyCta.classList.remove('show');}else{stickyCta.classList.add('show');}window.scrollY>300?backToTop.classList.add('show'):backToTop.classList.remove('show');});
+    </script>
+</body>
+</html>
